@@ -1,0 +1,5 @@
+-- 各院区 MySQL 用户若已在 221 上创建完毕，可跳过本文件。
+-- 只需在 schema_link 中为每行填写对应的 db_user / db_password。
+--
+-- 校验某用户能否访问某库（在 221 上）：
+--   mysql -h 127.0.0.1 -u <db_user> -p <schema_name> -e "SHOW TABLES;"

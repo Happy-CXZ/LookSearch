@@ -1,0 +1,97 @@
+/* 浅色医疗风 — 可按院方 VI 调整主色 */
+QWidget {
+    font-size: 13px;
+    color: #1a2a3a;
+}
+/* 登录页主标题：避免被全局 13px 盖掉 */
+QLabel#label_title {
+    font-size: 20pt;
+    font-weight: normal;
+    color: #1a2a3a;
+}
+QMainWindow, QDialog {
+    background: #f4f7fb;
+}
+QGroupBox {
+    font-weight: bold;
+    border: 1px solid #c5d4e8;
+    border-radius: 6px;
+    margin-top: 10px;
+    padding: 12px 8px 8px 8px;
+    background: #ffffff;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 4px;
+    color: #2c5282;
+}
+QLineEdit {
+    border: 1px solid #b8c8dc;
+    border-radius: 4px;
+    padding: 4px 8px;
+    background: #ffffff;
+    min-height: 22px;
+}
+QLineEdit:focus {
+    border-color: #3182ce;
+}
+QPushButton {
+    background: #2b6cb0;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 14px;
+    min-height: 26px;
+}
+QPushButton:hover {
+    background: #2c5282;
+}
+QPushButton:pressed {
+    background: #1a365d;
+}
+QListWidget {
+    border: 1px solid #c5d4e8;
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 4px;
+}
+QListWidget::item:selected {
+    background: #bee3f8;
+    color: #1a365d;
+}
+QTreeWidget {
+    border: 1px solid #c5d4e8;
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 4px;
+}
+QTreeWidget::item:selected {
+    background: #bee3f8;
+    color: #1a365d;
+}
+QTableView {
+    gridline-color: #e2e8f0;
+    background: #ffffff;
+    alternate-background-color: #f7fafc;
+    border: 1px solid #c5d4e8;
+    border-radius: 4px;
+}
+QHeaderView::section {
+    background: #edf2f7;
+    padding: 6px;
+    border: none;
+    border-right: 1px solid #e2e8f0;
+    font-weight: bold;
+}
+QComboBox {
+    border: 1px solid #b8c8dc;
+    border-radius: 4px;
+    padding: 4px 8px;
+    min-height: 24px;
+    background: #ffffff;
+}
+QStatusBar {
+    background: #edf2f7;
+    color: #4a5568;
+}

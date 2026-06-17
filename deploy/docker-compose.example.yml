@@ -1,0 +1,22 @@
+# 示例：API 容器 + 221 宿主机 MySQL（db_gateway + 19 个业务库）
+# 使用前：复制 backend/.env 到同目录，或改 env_file 路径
+#
+# 重要：Docker 端口映射时，容器内看到的客户端 IP 可能是 Docker 网关地址，
+# 会导致「按 IP 认院区」失效。221 若为 Windows，更推荐 deploy/start_production_offline.bat；
+# 若坚持用 Docker，请在宿主机用反向代理并写入 X-Forwarded-For（见 docs/DOCKER.md）。
+
+services:
+  api:
+    image: looksearch-api:0.1
+    container_name: looksearch-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../backend/.env
+    environment:
+      # 容器内访问宿主机 MySQL（Linux / Docker Desktop 常用）
+      GATEWAY_HOST: host.docker.internal
+      MYSQL_HOST: host.docker.internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

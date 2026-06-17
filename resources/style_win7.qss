@@ -1,0 +1,142 @@
+/* Win7 / PySide2: 12pt 雅黑，略大行高；objectName 选择器覆盖全局字号 */
+QWidget {
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "SimSun";
+    font-size: 12pt;
+    color: #0f172a;
+}
+QLabel {
+    font-size: 12pt;
+    color: #0f172a;
+}
+QLabel#label_title {
+    color: #0f172a;
+    font-size: 26pt;
+    font-weight: bold;
+}
+QLabel#label_hospital,
+QLabel#label_username,
+QLabel#label_pwd {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #0f172a;
+}
+QLabel#lblBootstrap {
+    font-size: 11pt;
+    color: #334155;
+}
+QMainWindow, QDialog {
+    background: #f4f7fb;
+}
+QGroupBox {
+    font-weight: bold;
+    font-size: 12pt;
+    border: 1px solid #c5d4e8;
+    border-radius: 4px;
+    margin-top: 10px;
+    padding: 12px 8px 8px 8px;
+    background: #ffffff;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 4px;
+    color: #1e3a5f;
+    font-size: 12pt;
+}
+QLineEdit {
+    border: 1px solid #94a3b8;
+    border-radius: 3px;
+    padding: 4px 8px;
+    background: #ffffff;
+    min-height: 28px;
+    font-size: 12pt;
+    color: #0f172a;
+}
+QLineEdit:focus {
+    border-color: #2563eb;
+}
+QPushButton {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 3px;
+    padding: 6px 14px;
+    min-height: 30px;
+    font-size: 12pt;
+}
+QPushButton:hover {
+    background: #1d4ed8;
+}
+QPushButton:pressed {
+    background: #1e3a8a;
+}
+QComboBox {
+    border: 1px solid #94a3b8;
+    border-radius: 3px;
+    padding: 4px 8px;
+    min-height: 30px;
+    background: #ffffff;
+    font-size: 12pt;
+    color: #0f172a;
+}
+QComboBox QAbstractItemView {
+    font-size: 12pt;
+    selection-background-color: #dbeafe;
+    selection-color: #0f172a;
+}
+QTreeWidget {
+    border: 1px solid #c5d4e8;
+    border-radius: 4px;
+    background: #ffffff;
+    padding: 4px;
+    font-size: 12pt;
+}
+QTreeWidget#treeTables {
+    font-size: 12pt;
+}
+QTreeWidget::item {
+    height: 28px;
+    padding: 3px 2px;
+}
+QTreeWidget::item:selected {
+    background: #bfdbfe;
+    color: #0f172a;
+}
+QTableView {
+    gridline-color: #cbd5e1;
+    background: #ffffff;
+    alternate-background-color: #f8fafc;
+    border: 1px solid #c5d4e8;
+    font-size: 13pt;
+    color: #0f172a;
+}
+QHeaderView::section {
+    background: #e2e8f0;
+    padding: 7px 8px;
+    border: 1px solid #cbd5e1;
+    font-weight: bold;
+    font-size: 13pt;
+    color: #0f172a;
+    min-height: 32px;
+}
+QTableWidget {
+    gridline-color: #cbd5e1;
+    background: #ffffff;
+    border: 1px solid #c5d4e8;
+    font-size: 12pt;
+    color: #0f172a;
+}
+QTableWidget::item {
+    padding: 5px;
+}
+QMenuBar {
+    font-size: 12pt;
+}
+QMenu {
+    font-size: 12pt;
+}
+QStatusBar {
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 11pt;
+}

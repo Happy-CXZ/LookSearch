@@ -1,0 +1,117 @@
+# FastAPI 后端 PyInstaller 规格（221 Windows，无需安装 Python）
+# 在有网打包机：deploy/prepare_offline_server.bat（使用 pack_venv 打包，勿用 Anaconda 全局 pyinstaller）
+
+from pathlib import Path
+
+root = Path(SPECPATH).parent
+backend = root / "backend"
+
+# 排除 Anaconda 常带的 GUI/科学计算包，避免 Qt 冲突与体积膨胀
+_EXCLUDES = [
+    "PyQt5",
+    "PyQt6",
+    "PySide2",
+    "PySide6",
+    "IPython",
+    "jupyter",
+    "notebook",
+    "matplotlib",
+    "sphinx",
+    "pytest",
+    "tkinter",
+    "black",
+    "zmq",
+    "numpy",
+    "pandas",
+    "scipy",
+]
+
+a = Analysis(
+    [str(backend / "run_production.py")],
+    pathex=[str(backend)],
+    binaries=[],
+    datas=[
+        (str(backend / "app"), "app"),
+    ],
+    hiddenimports=[
+        "app.main",
+        "app.settings",
+        "app.deps",
+        "app.security",
+        "app.passwords",
+        "app.token_store",
+        "app.gateway_db",
+        "app.tenant_connect",
+        "app.tenant_resolve",
+        "app.ip_allowlist",
+        "app.audit_log",
+        "app.request_util",
+        "app.mysql_util",
+        "app.routers",
+        "app.routers.auth",
+        "app.routers.meta",
+        "app.routers.data",
+        "app.routers.admin",
+        "uvicorn",
+        "uvicorn.logging",
+        "uvicorn.loops",
+        "uvicorn.loops.auto",
+        "uvicorn.protocols",
+        "uvicorn.protocols.http",
+        "uvicorn.protocols.http.auto",
+        "uvicorn.protocols.websockets",
+        "uvicorn.protocols.websockets.auto",
+        "uvicorn.lifespan",
+        "uvicorn.lifespan.on",
+        "uvicorn.lifespan.off",
+        "pymysql",
+        "pymysql.cursors",
+        "passlib.handlers.bcrypt",
+        "jose",
+        "jose.jwt",
+        "cryptography",
+        "pydantic_settings",
+        "multipart",
+        "anyio",
+        "anyio._backends",
+        "anyio._backends._asyncio",
+        "httptools",
+        "watchfiles",
+        "websockets",
+        "dotenv",
+    ],
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=_EXCLUDES,
+    noarchive=False,
+    optimize=0,
+)
+pyz = PYZ(a.pure)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name="LookSearchAPI",
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=False,
+    console=False,
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+)
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.datas,
+    strip=False,
+    upx=False,
+    upx_exclude=[],
+    name="LookSearchAPI",
+)
